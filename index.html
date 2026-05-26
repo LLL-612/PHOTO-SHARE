@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serenity Sounds — 发现治愈音乐</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            serenity: { orange: '#FF9F55', bg: '#F9F7F4', dark: '#2D2A26' }
+          },
+          fontFamily: { sans: ['"Segoe UI"', 'system-ui', 'sans-serif'] },
+          boxShadow: { soft: '0 4px 24px rgba(45, 42, 38, 0.08)' }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { padding-bottom: 6.5rem; }
+    input[type=range] { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 9999px; background: #e5e7eb; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #FF9F55; cursor: pointer; }
+    input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #FF9F55; border: none; cursor: pointer; }
+    #player-progress { background: linear-gradient(to right, #FF9F55 0%, #FF9F55 var(--progress, 0%), #e5e7eb var(--progress, 0%)); }
+  </style>
+</head>
+<body class="bg-serenity-bg text-serenity-dark font-sans antialiased min-h-screen">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-serenity-bg/95 backdrop-blur border-b border-black/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center gap-3 lg:gap-6">
+      <a href="index.html" class="flex items-center gap-2 shrink-0">
+        <span class="w-9 h-9 rounded-full bg-serenity-orange flex items-center justify-center text-white text-sm"><i class="fa-solid fa-wave-square"></i></span>
+        <span class="font-semibold text-serenity-orange text-lg hidden sm:inline">Serenity Sounds</span>
+      </a>
+      <nav class="flex items-center gap-4 sm:gap-6 order-3 sm:order-2 w-full sm:w-auto justify-center sm:justify-start">
+        <a href="index.html" class="flex items-center gap-2 text-serenity-orange font-medium text-sm relative">
+          <i class="fa-solid fa-compass"></i> Discover
+          <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-serenity-orange"></span>
+        </a>
+        <a href="library.html" class="flex items-center gap-2 text-gray-600 hover:text-serenity-orange text-sm transition">
+          <i class="fa-solid fa-chart-bar"></i> Library
+        </a>
+      </nav>
+      <div class="flex-1 min-w-[140px] max-w-xl order-2 sm:order-3 mx-auto sm:mx-0">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+          <input type="search" placeholder="Search songs, artists, or moods..." class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-gray-100 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-serenity-orange/30" />
+        </div>
+      </div>
+      <div class="flex items-center gap-3 ml-auto order-1 sm:order-4">
+        <button type="button" class="text-gray-500 hover:text-serenity-orange transition p-2"><i class="fa-regular fa-heart text-lg"></i></button>
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" alt="Profile" class="w-9 h-9 rounded-full object-cover ring-2 ring-white shadow" />
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-10">
+
+    <!-- Hero -->
+    <section class="relative rounded-3xl overflow-hidden shadow-soft min-h-[280px] sm:min-h-[360px]">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&h=600&fit=crop" alt="Sunset mountains" class="absolute inset-0 w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r from-black/50 via-black/30 to-transparent"></div>
+      <div class="relative z-10 p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 max-w-3xl">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-white text-xs backdrop-blur mb-4">今日特别推荐</span>
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-4">在音符中寻找属于你的安宁时刻</h1>
+          <p class="text-white/85 text-sm sm:text-base mb-6 max-w-xl">治愈系的背景音乐与独立乐章，为您打造沉浸式的呼吸空间。</p>
+          <div class="flex flex-wrap gap-3">
+            <a href="player.html" class="inline-flex items-center gap-2 bg-serenity-orange text-white px-5 py-3 rounded-full font-medium shadow-lg hover:opacity-90 transition text-sm">
+              <i class="fa-solid fa-play text-xs"></i> 立即开启治愈之旅
+            </a>
+            <button type="button" class="inline-flex items-center gap-2 bg-black/30 backdrop-blur text-white px-5 py-3 rounded-full font-medium border border-white/20 text-sm hover:bg-black/40 transition">
+              <i class="fa-solid fa-plus text-xs"></i> 收藏到歌单
+            </button>
+          </div>
+        </div>
+        <a href="player.html" class="hidden sm:flex items-center gap-3 bg-white/15 backdrop-blur rounded-2xl p-3 border border-white/20 shrink-0 self-end lg:self-auto hover:bg-white/25 transition">
+          <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=100&h=100&fit=crop" alt="" class="w-12 h-12 rounded-xl object-cover" />
+          <div class="text-white text-sm">
+            <p class="text-xs text-white/70">Now Playing</p>
+            <p class="font-semibold">Midnight Serenade</p>
+            <p class="text-white/80 text-xs">Luna Whisper</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Category chips -->
+    <section class="flex flex-wrap gap-2 sm:gap-3">
+      <button class="px-4 py-2 rounded-full bg-green-50 text-green-700 text-sm font-medium flex items-center gap-2"><i class="fa-solid fa-tree"></i> 森林深处</button>
+      <button class="px-4 py-2 rounded-full bg-blue-50 text-blue-700 text-sm font-medium flex items-center gap-2"><i class="fa-solid fa-cloud-rain"></i> 雨中漫步</button>
+      <button class="px-4 py-2 rounded-full bg-amber-50 text-amber-700 text-sm font-medium flex items-center gap-2"><i class="fa-solid fa-spa"></i> 冥想时光</button>
+      <button class="px-4 py-2 rounded-full bg-purple-50 text-purple-700 text-sm font-medium flex items-center gap-2"><i class="fa-solid fa-moon"></i> 睡前安神</button>
+      <button class="px-4 py-2 rounded-full bg-rose-50 text-rose-700 text-sm font-medium flex items-center gap-2"><i class="fa-solid fa-heart"></i> 治愈系</button>
+    </section>
+
+    <!-- Recommended -->
+    <section>
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-xl sm:text-2xl font-bold">为您推荐</h2>
+        <a href="library.html" class="text-serenity-orange text-sm font-medium hover:underline">查看全部 &gt;</a>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <article class="group cursor-pointer" data-play-track="0" data-navigate="player">
+          <div class="relative rounded-2xl overflow-hidden aspect-square shadow-soft mb-3">
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=400&fit=crop" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <span class="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-white/90 text-xs font-medium">治愈</span>
+          </div>
+          <h3 class="font-semibold text-sm sm:text-base">晨间冥想：森林呼吸</h3>
+          <p class="text-gray-500 text-xs sm:text-sm mt-1">让精神在晨曦中苏醒</p>
+        </article>
+        <article class="group cursor-pointer" data-play-track="1">
+          <div class="relative rounded-2xl overflow-hidden aspect-square shadow-soft mb-3">
+            <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=400&h=400&fit=crop" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <span class="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-white/90 text-xs font-medium">失眠</span>
+          </div>
+          <h3 class="font-semibold text-sm sm:text-base">雨夜轻语</h3>
+          <p class="text-gray-500 text-xs sm:text-sm mt-1">细雨敲打窗台的节奏</p>
+        </article>
+        <article class="group cursor-pointer" data-play-track="2">
+          <div class="relative rounded-2xl overflow-hidden aspect-square shadow-soft mb-3">
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=400&fit=crop" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <span class="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-white/90 text-xs font-medium">专注</span>
+          </div>
+          <h3 class="font-semibold text-sm sm:text-base">星空漫步</h3>
+          <p class="text-gray-500 text-xs sm:text-sm mt-1">在无垠宇宙中放空</p>
+        </article>
+        <article class="group cursor-pointer" data-play-track="3">
+          <div class="relative rounded-2xl overflow-hidden aspect-square shadow-soft mb-3">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <span class="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-white/90 text-xs font-medium">自然</span>
+          </div>
+          <h3 class="font-semibold text-sm sm:text-base">海浪呼吸法</h3>
+          <p class="text-gray-500 text-xs sm:text-sm mt-1">潮起潮落的白噪音</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Newsletter CTA -->
+    <section class="rounded-3xl bg-gradient-to-r from-[#FFD4B0] to-[#FFE8D6] p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 shadow-soft">
+      <div class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center text-serenity-orange text-2xl shrink-0 shadow-sm">
+        <i class="fa-solid fa-music"></i>
+      </div>
+      <div class="flex-1 text-center sm:text-left">
+        <h3 class="font-bold text-lg">为您定制的治愈日刊</h3>
+        <p class="text-gray-600 text-sm mt-1">每日推送一首精选曲目与正念练习，开启美好一天。</p>
+      </div>
+      <button type="button" class="bg-serenity-orange text-white px-6 py-3 rounded-full font-medium shadow hover:opacity-90 transition shrink-0">去阅读更多</button>
+    </section>
+
+    <!-- Latest singles -->
+    <section>
+      <h2 class="text-xl sm:text-2xl font-bold mb-5">最新单曲</h2>
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="space-y-1">
+          <a href="player.html" data-play-track="0" class="flex items-center gap-4 p-3 rounded-2xl hover:bg-white/80 transition group">
+            <span class="text-gray-400 w-6 text-center font-medium">1</span>
+            <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=80&h=80&fit=crop" alt="" class="w-12 h-12 rounded-xl object-cover" />
+            <div class="flex-1 min-w-0"><p class="font-semibold truncate group-hover:text-serenity-orange">Midnight Serenade</p><p class="text-gray-500 text-sm">Luna Whisper</p></div>
+          </a>
+          <a href="player.html" data-play-track="1" class="flex items-center gap-4 p-3 rounded-2xl hover:bg-white/80 transition group">
+            <span class="text-gray-400 w-6 text-center font-medium">2</span>
+            <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=80&h=80&fit=crop" alt="" class="w-12 h-12 rounded-xl object-cover" />
+            <div class="flex-1 min-w-0"><p class="font-semibold truncate">Relaxing Breeze 1</p><p class="text-gray-500 text-sm">Ambient Dreams</p></div>
+          </a>
+          <a href="player.html" data-play-track="2" class="flex items-center gap-4 p-3 rounded-2xl hover:bg-white/80 transition group">
+            <span class="text-gray-400 w-6 text-center font-medium">3</span>
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=80&h=80&fit=crop" alt="" class="w-12 h-12 rounded-xl object-cover" />
+            <div class="flex-1 min-w-0"><p class="font-semibold truncate">Starlight Echo</p><p class="text-gray-500 text-sm">Orion Soul</p></div>
+          </a>
+        </div>
+        <div class="space-y-1">
+          <a href="player.html" data-play-track="3" class="flex items-center gap-4 p-3 rounded-2xl hover:bg-white/80 transition group">
+            <span class="text-gray-400 w-6 text-center font-medium">4</span>
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=80&h=80&fit=crop" alt="" class="w-12 h-12 rounded-xl object-cover" />
+            <div class="flex-1 min-w-0"><p class="font-semibold truncate">Deep Ocean Breath</p><p class="text-gray-500 text-sm">Aqua Aura</p></div>
+          </a>
+          <a href="player.html" data-play-track="4" class="flex items-center gap-4 p-3 rounded-2xl hover:bg-white/80 transition group">
+            <span class="text-gray-400 w-6 text-center font-medium">5</span>
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=80&h=80&fit=crop" alt="" class="w-12 h-12 rounded-xl object-cover" />
+            <div class="flex-1 min-w-0"><p class="font-semibold truncate">Forest Whisper</p><p class="text-gray-500 text-sm">Green Haven</p></div>
+          </a>
+          <a href="artist.html" class="flex items-center gap-4 p-3 rounded-2xl hover:bg-white/80 transition group">
+            <span class="text-gray-400 w-6 text-center font-medium">6</span>
+            <img src="https://picsum.photos/seed/serenity6/80/80" alt="" class="w-12 h-12 rounded-xl object-cover" />
+            <div class="flex-1 min-w-0"><p class="font-semibold truncate">Moonlit Piano</p><p class="text-gray-500 text-sm">Silent Keys</p></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular artists -->
+    <section>
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-xl sm:text-2xl font-bold">热门艺人</h2>
+        <a href="artist.html" class="text-serenity-orange text-sm font-medium hover:underline">View All</a>
+      </div>
+      <div class="grid grid-cols-3 sm:grid-cols-6 gap-4 sm:gap-6">
+        <a href="artist.html" class="text-center group">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=120&h=120&fit=crop" alt="Luna Whisper" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full mx-auto object-cover ring-4 ring-white shadow group-hover:ring-serenity-orange/40 transition" />
+          <p class="font-semibold text-sm mt-3">Luna Whisper</p>
+          <p class="text-gray-500 text-xs mt-0.5">治愈系女声</p>
+        </a>
+        <a href="artist.html" class="text-center group">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop" alt="" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full mx-auto object-cover ring-4 ring-white shadow" />
+          <p class="font-semibold text-sm mt-3">Ambient Dreams</p>
+          <p class="text-gray-500 text-xs mt-0.5">氛围电子</p>
+        </a>
+        <a href="artist.html" class="text-center group">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&h=120&fit=crop" alt="" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full mx-auto object-cover ring-4 ring-white shadow" />
+          <p class="font-semibold text-sm mt-3">Orion Soul</p>
+          <p class="text-gray-500 text-xs mt-0.5">星空叙事</p>
+        </a>
+        <a href="artist.html" class="text-center group">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop" alt="" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full mx-auto object-cover ring-4 ring-white shadow" />
+          <p class="font-semibold text-sm mt-3">Aqua Aura</p>
+          <p class="text-gray-500 text-xs mt-0.5">海洋冥想</p>
+        </a>
+        <a href="artist.html" class="text-center group">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&h=120&fit=crop" alt="" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full mx-auto object-cover ring-4 ring-white shadow" />
+          <p class="font-semibold text-sm mt-3">Green Haven</p>
+          <p class="text-gray-500 text-xs mt-0.5">自然声景</p>
+        </a>
+        <a href="artist.html" class="text-center group">
+          <img src="https://picsum.photos/seed/artist6/120/120" alt="" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full mx-auto object-cover ring-4 ring-white shadow" />
+          <p class="font-semibold text-sm mt-3">Silent Keys</p>
+          <p class="text-gray-500 text-xs mt-0.5">钢琴独奏</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Community -->
+    <section class="text-center py-10 px-4 rounded-3xl bg-white/60 shadow-soft">
+      <h2 class="text-xl sm:text-2xl font-bold mb-3">加入我们的静心社区</h2>
+      <p class="text-gray-600 max-w-lg mx-auto text-sm sm:text-base mb-4">与千万听众一起分享聆听心得，参与线上冥想活动，在音乐中找到彼此。</p>
+      <a href="#" class="text-serenity-orange font-medium underline underline-offset-4 hover:opacity-80">立即注册</a>
+    </section>
+  </main>
+
+  <!-- Global Player -->
+  <footer id="global-player" class="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-100 shadow-[0_-4px_24px_rgba(0,0,0,0.06)]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-3 flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
+      <div class="flex items-center gap-3 w-full sm:w-1/4 min-w-0">
+        <a href="player.html" class="shrink-0"><img id="player-cover" src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=80&h=80&fit=crop" alt="" class="w-12 h-12 rounded-xl object-cover shadow-sm" /></a>
+        <div class="min-w-0 flex-1">
+          <a id="player-title-link" href="player.html" class="font-semibold text-sm truncate block hover:text-serenity-orange" id="player-title-wrap"><span id="player-title">Midnight Serenade</span></a>
+          <p class="text-gray-500 text-xs truncate"><span id="player-artist">Luna Whisper</span></p>
+        </div>
+        <button type="button" id="player-heart" class="text-gray-400 hover:text-serenity-orange shrink-0 hidden sm:block"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="flex-1 w-full max-w-xl flex flex-col items-center gap-1">
+        <div class="flex items-center gap-3 sm:gap-5 text-gray-500">
+          <button type="button" id="player-shuffle" class="hover:text-serenity-orange text-sm p-1"><i class="fa-solid fa-shuffle"></i></button>
+          <button type="button" id="player-prev" class="hover:text-serenity-orange p-1"><i class="fa-solid fa-backward-step"></i></button>
+          <button type="button" id="player-play-btn" class="w-11 h-11 rounded-full bg-serenity-orange flex items-center justify-center shadow-lg hover:scale-105 transition">
+            <i id="player-play-icon" class="fa-solid fa-pause text-white text-sm"></i>
+          </button>
+          <button type="button" id="player-next" class="hover:text-serenity-orange p-1"><i class="fa-solid fa-forward-step"></i></button>
+          <button type="button" id="player-repeat" class="hover:text-serenity-orange text-sm p-1"><i class="fa-solid fa-repeat"></i></button>
+        </div>
+        <div class="flex items-center gap-2 w-full text-xs text-gray-500">
+          <span id="player-time-current" class="w-8 text-right tabular-nums">1:45</span>
+          <input type="range" id="player-progress" class="flex-1 h-1 accent-serenity-orange" min="0" max="252" value="105" />
+          <span id="player-time-total" class="w-8 tabular-nums">4:12</span>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center gap-3 w-1/6 justify-end text-gray-500">
+        <button type="button" class="hover:text-serenity-orange p-1"><i class="fa-solid fa-list"></i></button>
+        <i class="fa-solid fa-volume-high text-sm"></i>
+        <input type="range" id="player-volume" class="w-20 h-1 accent-serenity-orange" min="0" max="100" value="75" />
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/player.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的音乐库 — Serenity Sounds</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { serenity: { orange: '#FF9F55', bg: '#F9F7F4', dark: '#2D2A26' } },
+          boxShadow: { soft: '0 4px 24px rgba(45, 42, 38, 0.08)' }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { padding-bottom: 6.5rem; }
+    input[type=range] { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 9999px; background: #e5e7eb; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #FF9F55; cursor: pointer; }
+    input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #FF9F55; border: none; }
+  </style>
+</head>
+<body class="bg-serenity-bg text-serenity-dark font-sans antialiased min-h-screen">
+
+  <header class="sticky top-0 z-40 bg-serenity-bg/95 backdrop-blur border-b border-black/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center gap-3 lg:gap-6">
+      <a href="index.html" class="flex items-center gap-2 shrink-0">
+        <span class="w-9 h-9 rounded-full bg-serenity-orange flex items-center justify-center text-white text-sm"><i class="fa-solid fa-wave-square"></i></span>
+        <span class="font-semibold text-serenity-orange text-lg hidden sm:inline">Serenity Sounds</span>
+      </a>
+      <nav class="flex items-center gap-4 sm:gap-6 order-3 sm:order-2 w-full sm:w-auto justify-center sm:justify-start">
+        <a href="index.html" class="flex items-center gap-2 text-gray-600 hover:text-serenity-orange text-sm transition"><i class="fa-solid fa-compass"></i> Discover</a>
+        <a href="library.html" class="flex items-center gap-2 text-serenity-orange font-medium text-sm relative">
+          <i class="fa-solid fa-chart-bar"></i> Library
+          <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-serenity-orange"></span>
+        </a>
+      </nav>
+      <div class="flex-1 min-w-[140px] max-w-xl order-2 sm:order-3 mx-auto sm:mx-0">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+          <input type="search" placeholder="Search songs, artists, or moods..." class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-gray-100 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-serenity-orange/30" />
+        </div>
+      </div>
+      <div class="flex items-center gap-3 ml-auto order-1 sm:order-4">
+        <button type="button" class="text-gray-500 hover:text-serenity-orange p-2"><i class="fa-regular fa-heart text-lg"></i></button>
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" alt="Profile" class="w-9 h-9 rounded-full object-cover ring-2 ring-white shadow" />
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-6 lg:gap-8">
+    <main class="flex-1 min-w-0 space-y-6">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-bold">我的音乐库</h1>
+        <p class="text-gray-500 mt-2 text-sm sm:text-base">在这里管理你的所有收藏与心情歌单</p>
+      </div>
+
+      <div class="flex flex-wrap gap-2" id="playlist-filters">
+        <button data-filter="all" class="filter-chip px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2 bg-serenity-orange text-white"><i class="fa-solid fa-border-all"></i> 全部</button>
+        <button data-filter="commute" class="filter-chip px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2 bg-white text-gray-700 shadow-sm hover:bg-gray-50"><i class="fa-solid fa-car"></i> 通勤</button>
+        <button data-filter="sleep" class="filter-chip px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2 bg-white text-gray-700 shadow-sm hover:bg-gray-50"><i class="fa-solid fa-moon"></i> 睡前</button>
+        <button data-filter="heal" class="filter-chip px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2 bg-white text-gray-700 shadow-sm hover:bg-gray-50"><i class="fa-solid fa-heart"></i> 治愈</button>
+        <button data-filter="nature" class="filter-chip px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2 bg-white text-gray-700 shadow-sm hover:bg-gray-50"><i class="fa-solid fa-leaf"></i> 自然</button>
+        <button data-filter="focus" class="filter-chip px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2 bg-white text-gray-700 shadow-sm hover:bg-gray-50"><i class="fa-solid fa-brain"></i> 专注</button>
+      </div>
+
+      <div class="flex items-center justify-between text-sm">
+        <span class="flex items-center gap-2 font-medium"><i class="fa-solid fa-play text-serenity-orange"></i> 全部歌单(5)</span>
+        <span class="flex items-center gap-2 text-gray-500"><i class="fa-regular fa-clock"></i> 最近播放</span>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5" id="playlist-grid">
+        <button type="button" class="aspect-square rounded-2xl bg-gray-100/80 border-2 border-dashed border-gray-200 flex flex-col items-center justify-center gap-3 hover:border-serenity-orange/50 hover:bg-white transition group">
+          <span class="w-14 h-14 rounded-full bg-serenity-orange/10 text-serenity-orange flex items-center justify-center text-2xl group-hover:scale-110 transition"><i class="fa-solid fa-plus"></i></span>
+          <span class="text-sm font-medium text-gray-600">创建新歌单</span>
+        </button>
+
+        <article class="playlist-card group" data-tags="heal sleep">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1515694346937-94d85e41e6b0?w=400&h=400&fit=crop" alt="雨夜冥想" class="w-full aspect-square rounded-2xl object-cover shadow-soft" />
+            <button type="button" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 flex items-center justify-center text-gray-500 opacity-0 group-hover:opacity-100 transition"><i class="fa-solid fa-ellipsis-vertical text-sm"></i></button>
+          </div>
+          <h3 class="font-bold mt-3 text-sm sm:text-base">雨夜冥想</h3>
+          <p class="text-gray-500 text-xs sm:text-sm mt-1 line-clamp-2">细雨微声，伴你入眠的温柔时刻</p>
+          <p class="text-gray-400 text-xs mt-2 flex items-center gap-1"><i class="fa-solid fa-music"></i> 24 首曲目</p>
+        </article>
+
+        <article class="playlist-card group" data-tags="heal focus">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=400&h=400&fit=crop" alt="午后阳光" class="w-full aspect-square rounded-2xl object-cover shadow-soft" />
+            <button type="button" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 flex items-center justify-center text-gray-500 opacity-0 group-hover:opacity-100 transition"><i class="fa-solid fa-ellipsis-vertical text-sm"></i></button>
+          </div>
+          <h3 class="font-bold mt-3 text-sm sm:text-base">午后阳光</h3>
+          <p class="text-gray-500 text-xs sm:text-sm mt-1 line-clamp-2">温暖房间里的慵懒旋律</p>
+          <p class="text-gray-400 text-xs mt-2 flex items-center gap-1"><i class="fa-solid fa-music"></i> 18 首曲目</p>
+        </article>
+
+        <article class="playlist-card group" data-tags="focus commute">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=400&h=400&fit=crop" alt="星际漫游" class="w-full aspect-square rounded-2xl object-cover shadow-soft" />
+            <button type="button" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 flex items-center justify-center text-gray-500 opacity-0 group-hover:opacity-100 transition"><i class="fa-solid fa-ellipsis-vertical text-sm"></i></button>
+          </div>
+          <h3 class="font-bold mt-3 text-sm sm:text-base">星际漫游</h3>
+          <p class="text-gray-500 text-xs sm:text-sm mt-1 line-clamp-2">浩瀚宇宙中的静谧回响</p>
+          <p class="text-gray-400 text-xs mt-2 flex items-center gap-1"><i class="fa-solid fa-music"></i> 32 首曲目</p>
+        </article>
+
+        <article class="playlist-card group" data-tags="nature heal">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=400&fit=crop" alt="森林呼吸" class="w-full aspect-square rounded-2xl object-cover shadow-soft" />
+            <button type="button" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 flex items-center justify-center text-gray-500 opacity-0 group-hover:opacity-100 transition"><i class="fa-solid fa-ellipsis-vertical text-sm"></i></button>
+          </div>
+          <h3 class="font-bold mt-3 text-sm sm:text-base">森林呼吸</h3>
+          <p class="text-gray-500 text-xs sm:text-sm mt-1 line-clamp-2">鸟鸣与风声的自然交响</p>
+          <p class="text-gray-400 text-xs mt-2 flex items-center gap-1"><i class="fa-solid fa-music"></i> 21 首曲目</p>
+        </article>
+
+        <article class="playlist-card group" data-tags="sleep nature">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop" alt="海浪轻抚" class="w-full aspect-square rounded-2xl object-cover shadow-soft" />
+            <button type="button" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 flex items-center justify-center text-gray-500 opacity-0 group-hover:opacity-100 transition"><i class="fa-solid fa-ellipsis-vertical text-sm"></i></button>
+          </div>
+          <h3 class="font-bold mt-3 text-sm sm:text-base">海浪轻抚</h3>
+          <p class="text-gray-500 text-xs sm:text-sm mt-1 line-clamp-2">潮汐韵律，抚平内心波澜</p>
+          <p class="text-gray-400 text-xs mt-2 flex items-center gap-1"><i class="fa-solid fa-music"></i> 15 首曲目</p>
+        </article>
+      </div>
+
+      <section class="rounded-3xl bg-white p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-soft">
+        <div class="flex items-center gap-4 w-full sm:w-auto">
+          <span class="w-14 h-14 rounded-2xl bg-serenity-orange/10 text-serenity-orange flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-heart"></i></span>
+          <div>
+            <h3 class="font-bold text-lg">我喜欢的音乐</h3>
+            <p class="text-gray-500 text-sm">已收藏 128 首曲目</p>
+          </div>
+        </div>
+        <button type="button" data-play-track="0" class="w-full sm:w-auto bg-serenity-orange text-white px-8 py-3 rounded-full font-medium shadow hover:opacity-90 transition">立即播放</button>
+      </section>
+    </main>
+
+    <aside class="lg:w-72 shrink-0 hidden lg:block">
+      <div class="sticky top-24 bg-white rounded-2xl p-4 shadow-soft">
+        <h2 class="font-semibold flex items-center gap-2 mb-4 text-sm"><i class="fa-solid fa-list text-serenity-orange"></i> Queue</h2>
+        <div id="queue-list" class="space-y-1 max-h-[calc(100vh-12rem)] overflow-y-auto"></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer id="global-player" class="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-100 shadow-[0_-4px_24px_rgba(0,0,0,0.06)]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-3 flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
+      <div class="flex items-center gap-3 w-full sm:w-1/4 min-w-0">
+        <a href="player.html" class="shrink-0"><img id="player-cover" src="" alt="" class="w-12 h-12 rounded-xl object-cover shadow-sm" /></a>
+        <div class="min-w-0 flex-1">
+          <a id="player-title-link" href="player.html" class="font-semibold text-sm truncate block hover:text-serenity-orange"><span id="player-title">Midnight Serenade</span></a>
+          <p class="text-gray-500 text-xs truncate"><span id="player-artist">Luna Whisper</span></p>
+        </div>
+        <button type="button" id="player-heart" class="text-gray-400 hover:text-serenity-orange shrink-0 hidden sm:block"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="flex-1 w-full max-w-xl flex flex-col items-center gap-1">
+        <div class="flex items-center gap-3 sm:gap-5 text-gray-500">
+          <button type="button" id="player-shuffle" class="hover:text-serenity-orange text-sm p-1"><i class="fa-solid fa-shuffle"></i></button>
+          <button type="button" id="player-prev" class="hover:text-serenity-orange p-1"><i class="fa-solid fa-backward-step"></i></button>
+          <button type="button" id="player-play-btn" class="w-11 h-11 rounded-full bg-serenity-orange flex items-center justify-center shadow-lg hover:scale-105 transition">
+            <i id="player-play-icon" class="fa-solid fa-pause text-white text-sm"></i>
+          </button>
+          <button type="button" id="player-next" class="hover:text-serenity-orange p-1"><i class="fa-solid fa-forward-step"></i></button>
+          <button type="button" id="player-repeat" class="hover:text-serenity-orange text-sm p-1"><i class="fa-solid fa-repeat"></i></button>
+        </div>
+        <div class="flex items-center gap-2 w-full text-xs text-gray-500">
+          <span id="player-time-current" class="w-8 text-right tabular-nums">0:00</span>
+          <input type="range" id="player-progress" class="flex-1 h-1" min="0" max="252" value="0" />
+          <span id="player-time-total" class="w-8 tabular-nums">4:12</span>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center gap-3 w-1/6 justify-end text-gray-500">
+        <button type="button" class="hover:text-serenity-orange p-1 lg:hidden" onclick="document.getElementById('mobile-queue')?.classList.toggle('hidden')"><i class="fa-solid fa-list"></i></button>
+        <i class="fa-solid fa-volume-high text-sm"></i>
+        <input type="range" id="player-volume" class="w-20 h-1" min="0" max="100" value="75" />
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/player.js"></script>
+  <script>
+    document.querySelectorAll('.filter-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.filter-chip').forEach((c) => {
+          c.classList.remove('bg-serenity-orange', 'text-white');
+          c.classList.add('bg-white', 'text-gray-700', 'shadow-sm');
+        });
+        chip.classList.add('bg-serenity-orange', 'text-white');
+        chip.classList.remove('bg-white', 'text-gray-700', 'shadow-sm');
+        const f = chip.dataset.filter;
+        document.querySelectorAll('.playlist-card').forEach((card) => {
+          if (f === 'all') { card.style.display = ''; return; }
+          card.style.display = card.dataset.tags?.includes(f) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
